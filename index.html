@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Dhwani Kaushal — biomedical hardware and neural instrumentation portfolio.">
+<style>html{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Dhwani Kaushal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  /* Layout: single reading column; instrumentation palette with a signal-teal accent, mono for measured values */
+  :root{
+    --bg:#f6f5f2; --surface:#ffffff; --fg:#17191e; --muted:#5b616e; --line:#e4e2db;
+    --accent:#0d8b82; --accent-weak:#d7ebe8; --trace:#c2663a;
+    --display:"Space Grotesk",system-ui,sans-serif;
+    --body:"Inter",system-ui,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --maxw:960px;
+  }
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+    --bg:#0e1014; --surface:#161a20; --fg:#e8eaed; --muted:#99a2b0; --line:#272d36;
+    --accent:#34d3c3; --accent-weak:#123430; --trace:#e08a5a; color-scheme:dark;
+  }}
+  :root[data-theme="dark"]{
+    --bg:#0e1014; --surface:#161a20; --fg:#e8eaed; --muted:#99a2b0; --line:#272d36;
+    --accent:#34d3c3; --accent-weak:#123430; --trace:#e08a5a; color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{background:var(--bg);color:var(--fg);font-family:var(--body);line-height:1.6;
+    font-size:16px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:var(--maxw);margin:0 auto;
+    padding-left:max(20px,env(safe-area-inset-left,0px));
+    padding-right:max(20px,env(safe-area-inset-right,0px))}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
+  .eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--accent);margin:0 0 .5rem}
+  .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+  /* hero */
+  header{padding-block:clamp(2.5rem,6vw,4.5rem) clamp(1.5rem,4vw,2.5rem)}
+  .hero{display:flex;gap:clamp(1.5rem,4vw,2.75rem);align-items:center;flex-wrap:wrap}
+  .photo{width:150px;height:150px;border-radius:50%;object-fit:cover;flex:none;
+    border:3px solid var(--surface);box-shadow:0 0 0 1px var(--line),0 10px 30px rgba(0,0,0,.12)}
+  .hero-text{flex:1;min-width:260px}
+  h1{font-size:clamp(2.1rem,6vw,3rem);font-weight:700;letter-spacing:-.02em}
+  .role{font-family:var(--mono);font-size:.9rem;color:var(--muted);margin:.5rem 0 0;letter-spacing:.02em}
+  .intro{margin:1.1rem 0 0;max-width:62ch;color:var(--fg)}
+  .loc{margin:.9rem 0 0;color:var(--muted);font-size:.9rem}
+  .loc::before{content:"◉ ";color:var(--accent)}
+
+  /* contact row */
+  .contacts{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.4rem}
+  .btn{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);
+    background:var(--surface);color:var(--fg);padding:.5rem .85rem;border-radius:7px;
+    font-size:.86rem;font-weight:500;cursor:pointer;font-family:var(--body)}
+  .btn:hover{border-color:var(--accent);text-decoration:none}
+  .btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .btn.primary:hover{opacity:.92}
+  .btn svg{width:15px;height:15px;flex:none}
+  .mail-line{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-top:.9rem;
+    font-family:var(--mono);font-size:.84rem;color:var(--muted)}
+  .mail-line .addr{color:var(--fg);user-select:all}
+  .copy{border:1px solid var(--line);background:transparent;color:var(--muted);
+    border-radius:5px;padding:.15rem .5rem;font-size:.72rem;cursor:pointer;font-family:var(--mono)}
+  .copy:hover{border-color:var(--accent);color:var(--accent)}
+
+  section{padding-block:clamp(1.75rem,4vw,2.75rem);border-top:1px solid var(--line)}
+  .sec-head{margin-bottom:1.6rem}
+  .sec-head h2{font-size:clamp(1.4rem,3.5vw,1.8rem);font-weight:600;letter-spacing:-.01em}
+
+  /* project card */
+  .proj{background:var(--surface);border:1px solid var(--line);border-radius:12px;
+    padding:clamp(1.1rem,2.5vw,1.6rem);margin-bottom:1.1rem}
+  .proj-top{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:baseline}
+  .proj h3{font-size:1.15rem;font-weight:600;min-width:0}
+  .proj .meta{font-family:var(--mono);font-size:.74rem;color:var(--muted);letter-spacing:.01em;
+    text-align:right;white-space:nowrap}
+  .tag{display:inline-block;font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--accent);background:var(--accent-weak);
+    padding:.12rem .5rem;border-radius:4px;margin-top:.55rem}
+  .block{margin-top:1rem}
+  .block .lab{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:.3rem}
+  .block p{margin:0}
+  ul.clean{margin:.3rem 0 0;padding-left:1.1rem}
+  ul.clean li{margin:.3rem 0}
+  /* measured specs */
+  .specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem;margin-top:.7rem}
+  .spec{border:1px solid var(--line);border-radius:8px;padding:.6rem .75rem;background:var(--bg)}
+  .spec .v{font-family:var(--mono);font-size:1.05rem;font-weight:500;color:var(--fg);
+    font-variant-numeric:tabular-nums}
+  .spec .k{font-size:.74rem;color:var(--muted);margin-top:.15rem}
+
+  /* publications */
+  .pub{display:flex;gap:.9rem;padding:.9rem 0;border-bottom:1px solid var(--line);align-items:baseline}
+  .pub:last-child{border-bottom:none}
+  .pub .yr{font-family:var(--mono);font-size:.8rem;color:var(--accent);flex:none;width:3.3rem}
+  .pub .body{min-width:0}
+  .pub .venue{font-size:.82rem;color:var(--muted);margin-top:.15rem}
+
+  /* skills */
+  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+  .skill{border:1px solid var(--line);border-radius:10px;padding:1rem;background:var(--surface)}
+  .skill h3{font-size:.95rem;font-weight:600;margin-bottom:.4rem}
+  .skill p{margin:0;font-size:.9rem;color:var(--muted)}
+  .toolrow{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem}
+  .chip{font-family:var(--mono);font-size:.76rem;border:1px solid var(--line);border-radius:5px;
+    padding:.18rem .5rem;color:var(--fg)}
+
+  .figs{display:grid;gap:.7rem;margin-top:1.1rem;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+  .figs.wide{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+  figure{margin:0;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+  figure img{display:block;width:100%;height:165px;object-fit:contain;background:#fff;padding:6px}
+  figure figcaption{font-size:.72rem;color:var(--muted);padding:.5rem .65rem;line-height:1.35;background:var(--surface)}
+  .clinical{background:var(--accent-weak);border:1px solid var(--line);border-radius:12px;
+    padding:clamp(1.1rem,3vw,1.7rem)}
+  .clinical p{margin:0;max-width:70ch}
+
+  footer{padding-block:2.5rem 3rem;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+  .footer-links{display:flex;gap:1.2rem;flex-wrap:wrap;margin-bottom:.6rem}
+  @media (max-width:520px){
+    .photo{width:112px;height:112px}
+    .proj .meta{text-align:left;white-space:normal}
+  }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="hero">
+      <img class="photo" src="dhwani.jpg" alt="Dhwani Kaushal">
+      <div class="hero-text">
+        <p class="eyebrow">Biomedical hardware · Neural instrumentation</p>
+        <h1>Dhwani Kaushal</h1>
+        <p class="role">Electronics Design Engineer · Wearable Biomedical Instrumentation</p>
+        <p class="intro">I design high-performance analog and optical front ends that capture clinically
+          meaningful neural and physiological signals out of the noise of real-world environments —
+          from the circuit, through the clinic, to the patient.</p>
+        <p class="loc">New Delhi, India</p>
+        <div class="contacts">
+          <a class="btn primary" href="Dhwani_Kaushal_CV.pdf" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+            View CV</a>
+          <a class="btn" href="https://scholar.google.com/citations?user=Uy9UkfkAAAAJ&hl=en" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3L2 9l10 6 8-4.8V15"/><path d="M6 12.2V17c0 1.1 2.7 3 6 3s6-1.9 6-3v-4.8"/></svg>
+            Google Scholar</a>
+          <a class="btn" href="https://www.linkedin.com/in/dhwani-kaushal-36460720a/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.8-2.05 3.7-2.05 3.96 0 4.45 2.6 4.45 5.98V21H21v-5.4c0-1.3-.02-2.95-1.8-2.95-1.8 0-2.08 1.4-2.08 2.86V21H13z"/></svg>
+            LinkedIn</a>
+        </div>
+        <div class="mail-line">
+          <span class="addr" id="email">dhwanikaushal9@gmail.com</span>
+          <button class="copy" id="copyBtn" type="button">copy</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="sec-head"><p class="eyebrow">Selected work</p>
+      <h2>Projects</h2></div>
+
+    <article class="proj">
+      <div class="proj-top">
+        <h3>Wearable fNIRS front end for field concussion assessment</h3>
+        <div class="meta">MDIT Lab, SeNSE, IIT Delhi<br>Sept 2025 – present · lead, full hardware stack</div>
+      </div>
+      <span class="tag">Optical front end</span>
+      <div class="block"><div class="lab">Why</div>
+        <p>Repeated concussions in sport can cause permanent damage, and early field detection is the
+          open problem. fNIRS can read cortical haemodynamics through the scalp, but existing systems
+          are lab-bound and fail where motion, impact and ambient light corrupt the measurement. I set
+          out to build a compact system that measures cortical haemodynamic responses in real time over
+          the frontal, temporal and visual cortices.</p></div>
+      <div class="block"><div class="lab">What I found</div>
+        <ul class="clean">
+          <li>In an avalanche-photodiode front end, the transimpedance amplifier's input current noise
+            sets the SNR floor — so a TIA should be chosen on input offset current, not offset voltage.</li>
+          <li>A complementary CMOS push–pull LED driver gives full rail-to-rail swing and better noise
+            immunity than a single NMOS or PMOS stage.</li>
+          <li>Mechanical coupling between optode and skin dominates signal quality; a loosely seated
+            probe degrades the measurement as much as the electronics.</li>
+        </ul></div>
+      <div class="block"><div class="lab">Built</div>
+        <ul class="clean">
+          <li>740 nm / 850 nm sources, 28 mm source–detector separation, MTAPD-07-007 avalanche
+            photodiode, 120 V bias, ADS1299 acquisition.</li>
+          <li>Transformerless single-IC boost for the APD bias, removing the transformer from the
+            head-mounted assembly (simulated).</li>
+          <li>Altium PCB designed for EMI rejection; validated under institutional ethics approval.
+            Currently scaling to 8 channels — 4 short, 4 long — for superficial-signal regression.</li>
+        </ul>
+        <div class="figs">
+          <figure><img src="fnirs_board.jpg" alt="Single-channel fNIRS acquisition board"><figcaption>Single-channel fNIRS acquisition board — schematic, layout and assembly.</figcaption></figure>
+          <figure><img src="fnirs_optode.jpg" alt="fNIRS optode assembly"><figcaption>Optode assembly: 740 / 850 nm sources, 28 mm separation, MTAPD-07-007 APD.</figcaption></figure>
+          <figure><img src="fnirs_worn.jpg" alt="fNIRS optode worn on the forehead"><figcaption>Optode over the frontal cortex; housing and electronics built in-house.</figcaption></figure>
+        </div></div>
+      <div class="block"><div class="lab">Validated</div>
+        <p>Clear oxygenation dip during a breath-hold test; the same acquisition chain resolves a
+          distinct dicrotic notch when run as a PPG probe.</p>
+        <div class="figs wide">
+          <figure><img src="fnirs_breathhold.jpg" alt="fNIRS breath-hold trace"><figcaption>fNIRS signal — oxygenation dip during a breath-hold test.</figcaption></figure>
+          <figure><img src="fnirs_ppg.jpg" alt="PPG trace with dicrotic notch"><figcaption>PPG on the same acquisition chain, resolving a clear dicrotic notch.</figcaption></figure>
+        </div></div>
+    </article>
+
+    <article class="proj">
+      <div class="proj-top">
+        <h3>Eight-channel EEG front end and driven-right-leg loop</h3>
+        <div class="meta">MDIT Lab, SeNSE, IIT Delhi · 2026<br>design, characterisation · first-author IEEE APSCON</div>
+      </div>
+      <span class="tag">Biopotential front end</span>
+      <div class="block"><div class="lab">Why</div>
+        <p>I wanted an eight-channel EEG system that holds low-amplitude brain signals in noisy, real
+          environments. I built a driven-right-leg (DRL) loop to actively suppress interference and the
+          effects of electrode-impedance mismatch, with front-end protection able to survive
+          defibrillator-level transients without degrading the signal.</p></div>
+      <div class="block"><div class="lab">What I found</div>
+        <ul class="clean">
+          <li>Sensing the common-mode voltage at the split-gain-resistor midpoint of the AD8220, rather
+            than across its inputs, preserved full differential gain even as electrode impedance went
+            mismatched.</li>
+          <li>A cable guard driven by the common-mode voltage, not ground, prevents the capacitive
+            coupling that turns common-mode interference into differential noise.</li>
+          <li>During stability analysis the guard buffer needed a 2 kΩ isolation resistor to the shield:
+            without it the capacitive load drove a resonance near the phase crossover and a −9.6 dB gain
+            margin despite a healthy phase margin. The resistor stabilised the loop.</li>
+        </ul></div>
+      <div class="block"><div class="lab">Measured</div>
+        <div class="specs">
+          <div class="spec"><div class="v">66 dB</div><div class="k">common-mode suppression @ 50 Hz</div></div>
+          <div class="spec"><div class="v">39.96 dB</div><div class="k">differential gain, flat 0.1 Hz–1 kHz</div></div>
+          <div class="spec"><div class="v">55 kHz</div><div class="k">loop-gain crossover</div></div>
+          <div class="spec"><div class="v">88.4°</div><div class="k">phase margin</div></div>
+          <div class="spec"><div class="v">11.8 dB</div><div class="k">gain margin @ 249.6 kHz</div></div>
+          <div class="spec"><div class="v">200×</div><div class="k">scale change, DRL on vs off</div></div>
+        </div></div>
+      <div class="figs wide">
+        <figure><img src="eeg_drl_off.jpg" alt="Oscilloscope with DRL disconnected"><figcaption>DRL disconnected: 50 Hz mains at 500 mV/div — the 10 Hz test signal is buried.</figcaption></figure>
+        <figure><img src="eeg_drl_on.jpg" alt="Oscilloscope with DRL connected"><figcaption>DRL connected: same circuit at 5 mV/div — a 200× scale change, 10 Hz now dominant.</figcaption></figure>
+      </div>
+      <div class="block"><div class="lab">Key published results — IEEE APSCON 2027 (under review)</div>
+        <ul class="clean">
+          <li>Stability is independent of DRL gain: the 55 kHz crossover and margins hold as the feedback
+            resistor R₂ is swept 100 kΩ–10 MΩ, so rejection can be tuned without touching stability.</li>
+          <li>Rejection ceiling of 60.5 dB (f<sub>c</sub>/f<sub>m</sub> at C₂ = 1 nF) — the 50 Hz loop
+            gain cannot exceed this, regardless of R₂.</li>
+          <li>The shield connection sets the margins: grounded shields give 15.3 kHz / 29.8°, versus
+            55 kHz / 88.4° with driven guards.</li>
+          <li>Full front-end ECG simulation recovers the P-QRS-T complex with the DRL active and cuts the
+            50 Hz output line by 22.5 dB (33.1 → 2.50 mV).</li>
+        </ul></div>
+    </article>
+
+    <article class="proj">
+      <div class="proj-top">
+        <h3>Neurostimulator and needle-EMG for intraoperative monitoring</h3>
+        <div class="meta">Neuromechanics Research Lab, IIT Delhi<br>Apr – Aug 2025 · stimulation, acquisition, in-vivo</div>
+      </div>
+      <span class="tag">Stimulation + acquisition</span>
+      <div class="block"><div class="lab">Why</div>
+        <p>Cranial-nerve monitoring during neurosurgery depends on imported systems (Medtronic MIMS-2.0)
+          that most hospitals in India cannot afford. The goal was a low-cost intraoperative
+          neuromonitoring system with stimulation, EMG acquisition and digital calibration.</p></div>
+      <div class="block"><div class="lab">Built</div>
+        <p>Programmable current-controlled digital stimulator (LM334 current source), a 4-channel
+          needle-EMG front end with 30 Hz high-pass and 50 Hz notch, and a 4-channel DAQ.</p></div>
+      <div class="block"><div class="lab">Result</div>
+        <p>Evoked responses recorded in-vivo from the rat sciatic nerve at the AIIMS animal facility,
+          matched against the Medtronic MIMS 2.0 on both a custom MATLAB acquisition GUI and oscilloscope
+          readout.</p>
+        <div class="figs">
+          <figure><img src="neuro_rat.png" alt="In-vivo rat sciatic nerve preparation"><figcaption>In-vivo rat sciatic-nerve prep — stimulus probe, recording electrode (E1), stimulus return.</figcaption></figure>
+          <figure><img src="neuro_medtronic.jpg" alt="Detected signal versus Medtronic reference"><figcaption>Evoked response against the Medtronic MIMS 2.0 reference.</figcaption></figure>
+          <figure><img src="neuro_stim.jpg" alt="Current-controlled stimulation schematic"><figcaption>Current-controlled stimulation output stage (LM334 source).</figcaption></figure>
+          <figure><img src="neuro_emg.png" alt="EMG acquisition board"><figcaption>4-channel needle-EMG front end: AD620 instrumentation amp, 30 Hz high-pass.</figcaption></figure>
+        </div></div>
+    </article>
+
+    <article class="proj">
+      <div class="proj-top">
+        <h3>Portable ECG acquisition and myocardial-infarction triage</h3>
+        <div class="meta">Delhi Technological University<br>2023 – 2024 · hardware, algorithm, clinical consult</div>
+      </div>
+      <span class="tag">Point-of-care diagnostics</span>
+      <div class="block"><div class="lab">Why</div>
+        <p>Delay to diagnosis is the dominant cost in myocardial-infarction outcomes. The aim was a
+          low-cost device that distinguishes STEMI, NSTEMI and normal records at the point of care.</p></div>
+      <div class="block"><div class="lab">What changed the design</div>
+        <p>Reviewing the clinical literature, I found the diagnostic criteria for different infarctions
+          were not always consistent, so I discussed the system with Dr Shailesh at Escorts Hospital. He
+          pointed out that even a 12-lead ECG can miss certain NSTEMI presentations, which may only be
+          confirmed by troponin testing. I changed the algorithm so an inconclusive ECG prompts the
+          patient to seek biomarker testing rather than return a false negative.</p></div>
+      <div class="block"><div class="lab">Built</div>
+        <p>Custom analog front end reconstructing 12-lead information from three electrodes, with a MATLAB
+          detection algorithm using ST-segment elevation and T-wave morphology. Under consideration for
+          ICMR funding.</p>
+        <div class="figs wide">
+          <figure><img src="ecg_wave.jpg" alt="ECG waveform from the custom system"><figcaption>ECG waveform recorded by the custom acquisition system.</figcaption></figure>
+          <figure><img src="ecg_chain.jpg" alt="ECG signal-chain block diagram"><figcaption>Signal chain: differential acquisition, offset removal, filtering, notch, delineation, MI decision.</figcaption></figure>
+        </div></div>
+    </article>
+
+    <article class="proj">
+      <div class="proj-top"><h3>Also built</h3></div>
+      <ul class="clean" style="margin-top:.8rem">
+        <li>Ultrasound pulse generator for precision dental diagnostics — circuit design, KiCad PCB,
+          simulation and hardware integration. Industry-Sponsored R&amp;D Lab, DTU.</li>
+        <li>Labour-monitoring sensor redesign — the belt-mounted tocodynamometer failed in second-stage
+          labour, so we co-designed individual sensor enclosures with a suction-cup mount. Data collected
+          at Maulana Azad Medical College.</li>
+        <li>Charge-amplifier front end for piezoelectric lesion detection. Yang Lab, National University
+          of Singapore.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section>
+    <div class="sec-head"><p class="eyebrow">Peer-reviewed</p><h2>Publications</h2></div>
+    <div class="pub">
+      <div class="yr">2027</div>
+      <div class="body">
+        <strong>Gain and Stability Limits of a Driven-Right-Leg Circuit with Driven Cable Guards for
+          ExG Front Ends</strong>
+        <div class="venue">IEEE APSCON 2027 — under review · first author</div>
+      </div>
+    </div>
+    <div class="pub">
+      <div class="yr">2026</div>
+      <div class="body">
+        <strong>Decoupling Multimodal Perception in Sensorized Soft Robots</strong>
+        <div class="venue">Advanced Functional Materials — under review</div>
+      </div>
+    </div>
+    <div class="pub">
+      <div class="yr">2026</div>
+      <div class="body">
+        <a href="https://link.springer.com/article/10.1007/s00034-026-03675-3" target="_blank" rel="noopener">
+          <strong>Novel Algorithm and IIR Structure for the Discrete Hartley Transform with VLSI
+          Implementation</strong></a>
+        <div class="venue">Circuits, Systems and Signal Processing (Springer)</div>
+      </div>
+    </div>
+    <div class="pub">
+      <div class="yr">2024</div>
+      <div class="body">
+        <a href="https://ieeexplore.ieee.org/abstract/document/10698586" target="_blank" rel="noopener">
+          <strong>ECG Data Compression Analysis Employing Different Transforms in an Orthogonal
+          Transformation Technique</strong></a>
+        <div class="venue">ICECSP 2024 · IEEE Xplore</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><p class="eyebrow">Capabilities</p><h2>Skills</h2></div>
+    <div class="skills">
+      <div class="skill"><h3>Hardware &amp; instrumentation</h3>
+        <p>Low-noise analog front-end design, biosignal acquisition boards and PCB design, from schematic
+          to validated prototype.</p></div>
+      <div class="skill"><h3>Sensing &amp; validation</h3>
+        <p>EEG, EMG, ECG, fNIRS and PPG sensing; benchtop characterisation and in-vivo validation with
+          clinical collaborators.</p></div>
+      <div class="skill"><h3>Signal processing</h3>
+        <p>Real-time biosignal acquisition and processing, feature extraction, and multimodal sensor
+          fusion across optical and electrical channels.</p></div>
+      <div class="skill"><h3>Tools</h3>
+        <div class="toolrow">
+          <span class="chip">KiCad</span><span class="chip">Altium</span><span class="chip">MATLAB</span>
+          <span class="chip">Simulink</span><span class="chip">SolidWorks</span><span class="chip">Vivado</span>
+          <span class="chip">Python</span>
+        </div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><p class="eyebrow">Approach</p><h2>Clinical grounding</h2></div>
+    <div class="clinical">
+      <p>Across these projects the engineering has been shaped by the clinic, not only the bench. I have
+        taken recordings under ethics approval at AIIMS and Maulana Azad Medical College, validated a
+        stimulator in-vivo against a clinical reference, and redesigned both an algorithm and a sensor
+        enclosure in response to what clinicians and real procedures demanded. I build instrumentation to
+        work where care actually happens — on the field, in the operating room, and at the point of care.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-links">
+      <a href="https://scholar.google.com/citations?user=Uy9UkfkAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>
+      <a href="https://www.linkedin.com/in/dhwani-kaushal-36460720a/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="Dhwani_Kaushal_CV.pdf" target="_blank" rel="noopener">CV</a>
+    </div>
+    <div>Dhwani Kaushal · New Delhi, India · <span class="mono">dhwanikaushal9@gmail.com</span></div>
+  </footer>
+
+</div>
+
+<script>
+  (function(){
+    var btn=document.getElementById('copyBtn');
+    var email=document.getElementById('email').textContent.trim();
+    if(btn){btn.addEventListener('click',function(){
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(email).then(function(){
+          btn.textContent='copied';setTimeout(function(){btn.textContent='copy';},1600);
+        }).catch(select);
+      } else { select(); }
+      function select(){
+        var r=document.createRange();r.selectNodeContents(document.getElementById('email'));
+        var s=window.getSelection();s.removeAllRanges();s.addRange(r);
+        btn.textContent='select+copy';setTimeout(function(){btn.textContent='copy';},1600);
+      }
+    });}
+  })();
+</script>
+</body>
+</html>

@@ -180,7 +180,7 @@
   .papers{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:.4rem clamp(1rem,3vw,1.8rem)}
 
   /* beyond */
-  .beyond{display:grid;grid-template-columns:1.2fr 1fr;gap:1.1rem}
+  .beyond{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;align-items:start}
   @media (max-width:860px){.beyond{grid-template-columns:1fr}}
   .sing{background:linear-gradient(135deg,rgba(173,145,255,.16),rgba(255,139,94,.12));border:1px solid var(--line);border-radius:18px;padding:clamp(1.4rem,3vw,2rem);position:relative;overflow:hidden}
   .sing h3{font-size:clamp(1.4rem,3.5vw,1.9rem);font-weight:600}
@@ -219,7 +219,7 @@
   <div class="wrap">
     <a class="logo" href="#top"><span class="blip"></span>dhwani.k</a>
     <div class="navlinks">
-      <a href="#story">Story</a><a href="#journey">Journey</a><a href="#projects" class="keep">Projects</a>
+      <a href="#about">About</a><a href="#journey">Journey</a><a href="#projects" class="keep">Projects</a>
       <a href="#papers">Papers</a><a href="#beyond">Beyond the lab</a><a href="#contact" class="keep">Say hi</a>
     </div>
   </div>
@@ -237,8 +237,7 @@
         <p class="builds">I build <span class="word" id="word">EEG front ends</span></p>
         <p class="intro">I'm an electronics engineer who builds wearable hardware that listens to the body (brains,
           hearts, muscles) and makes sure the signal survives the real world. Right now I'm a Junior Research
-          Fellow at IIT Delhi, building a helmet that looks for concussions on the sports field. Off the bench,
-          I sing, which is really just generating a very pleasant analog signal.</p>
+          Fellow at IIT Delhi, building a helmet that looks for concussions on the sports field.</p>
         <div class="cta">
           <a class="btn primary" href="#projects">See my work
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14m0 0l-6-6m6 6l6-6"/></svg></a>
@@ -258,35 +257,33 @@
     <div class="scrollhint">SCROLL ↓</div>
   </header>
 
-  <!-- STORY -->
-  <section id="story">
+  <!-- ABOUT -->
+  <section id="about">
     <div class="wrap">
-      <p class="eyebrow">01 <b>/ my story</b></p>
-      <h2 class="sec-title reveal">Why I build what I build</h2>
-      <p class="sec-lede reveal">Three moments, in brief.</p>
+      <p class="eyebrow">01 <b>/ about</b></p>
+      <h2 class="sec-title reveal">What I work on</h2>
+      <p class="sec-lede reveal">One question runs through my work: can a measurement taken outside the lab still be trusted?</p>
       <div class="story-grid">
         <article class="moment reveal">
-          <div class="n">Class 11 · the spark</div>
-          <h3>An ECG that came just in time</h3>
-          <p>One night, my father had chest pain we thought was indigestion. An ECG at the hospital showed a heart
-            attack, and we got him there in time. Five years later, his friend wasn't as fortunate. I've wanted to build
-            devices that catch warning signs early ever since.</p>
+          <div class="n">Circuits</div>
+          <h3>Low-noise analog front ends</h3>
+          <p>I design the electronics that pick up tiny signals from the body (EEG, ECG, EMG, fNIRS and PPG) and keep
+            them clean from the electrode or optode all the way to the ADC.</p>
           <svg viewBox="0 0 150 60" fill="none" stroke="#3fe0c9" stroke-width="3"><path d="M0 40h40l6-10 6 10h8l6-35 8 50 6-15h20l8-8 8 8h28"/></svg>
         </article>
         <article class="moment reveal">
-          <div class="n">The labor ward · the lesson</div>
-          <h3>Design for the person, not the bench</h3>
-          <p>Our sensor belt slipped just when women in labor could least lift themselves to fix it. Redesigning it
-            taught me to judge a device by whether it works for the person wearing it, and to speak up when it doesn't.</p>
-          <svg viewBox="0 0 150 60" fill="none" stroke="#ff8b5e" stroke-width="3"><path d="M0 50c20 0 25-40 45-40s25 40 45 40 25-30 45-30 15 30 15 30"/></svg>
+          <div class="n">Real-world sensing</div>
+          <h3>Signals that survive the field</h3>
+          <p>Electrode impedance drifts, optodes shift and ambient light leaks in. I study how these changes degrade a
+            recording, and design front ends that adapt to them.</p>
+          <svg viewBox="0 0 150 60" fill="none" stroke="#ad91ff" stroke-width="3"><path d="M0 30c8-12 12 12 20 0s12 12 20 0 12 12 20 0 12 12 20 0 12 12 20 0 12 12 20 0 12 12 20 0"/></svg>
         </article>
         <article class="moment reveal">
-          <div class="n">My grandfather · the goal</div>
-          <h3>Helping people be understood</h3>
-          <p>In his last months, my grandfather couldn't tell us what he needed. Someday I want to build wearable neural
-            interfaces that help people like him express their needs, so that losing speech never means losing the
-            ability to be understood.</p>
-          <svg viewBox="0 0 150 60" fill="none" stroke="#ad91ff" stroke-width="3"><path d="M0 30c8-12 12 12 20 0s12 12 20 0 12 12 20 0 12 12 20 0 12 12 20 0 12 12 20 0 12 12 20 0"/></svg>
+          <div class="n">Validation</div>
+          <h3>Tested with people, not just on the bench</h3>
+          <p>From volunteer studies under ethics approval to in vivo recordings and a hospital delivery ward, I check my
+            designs where they will actually be used.</p>
+          <svg viewBox="0 0 150 60" fill="none" stroke="#ff8b5e" stroke-width="3"><path d="M0 50c20 0 25-40 45-40s25 40 45 40 25-30 45-30 15 30 15 30"/></svg>
         </article>
       </div>
     </div>
@@ -544,14 +541,13 @@
   <section id="beyond">
     <div class="wrap">
       <p class="eyebrow">05 <b>/ beyond the lab</b></p>
-      <h2 class="sec-title reveal">When the oscilloscope is off</h2>
-      <p class="sec-lede reveal">Not everything I do has a ground pin.</p>
+      <h2 class="sec-title reveal">Awards &amp; interests</h2>
+      <p class="sec-lede reveal">Recognition along the way, and what I enjoy outside research.</p>
       <div class="beyond">
         <div class="sing reveal">
-          <p class="eyebrow" style="color:var(--coral)">♪ now playing</p>
-          <h3>I sing.</h3>
-          <p>Singing is how I switch off after a long day of debugging, and it's the one signal I never try to filter.
-            After years of chasing noise out of circuits, it's nice to make some sound on purpose.</p>
+          <p class="eyebrow" style="color:var(--coral)">Music</p>
+          <h3>Singing</h3>
+          <p>Certificates at the district, zonal and state levels in the Anuvrat singing competition.</p>
           <div class="eq" aria-hidden="true">
             <span style="animation-delay:-.1s"></span><span style="animation-delay:-.5s"></span><span style="animation-delay:-.3s"></span>
             <span style="animation-delay:-.8s"></span><span style="animation-delay:-.2s"></span><span style="animation-delay:-.6s"></span>
@@ -576,7 +572,7 @@
     <div class="wrap">
       <p class="eyebrow">06 <b>/ say hi</b></p>
       <h2 class="reveal">Let's talk signals.</h2>
-      <p class="reveal">Whether it's front ends, fNIRS, PhD positions or a song recommendation, my inbox is open.</p>
+      <p class="reveal">Whether it's front ends, fNIRS, research opportunities or a song recommendation, my inbox is open.</p>
       <div class="mail reveal"><span id="email">dhwanikaushal9@gmail.com</span><button class="copy" id="copyBtn" type="button">copy</button></div>
       <div class="cta reveal">
         <a class="btn primary" href="mailto:dhwanikaushal9@gmail.com">Email me</a>
@@ -695,9 +691,9 @@
   <h2 id="dlg-title">Portable ECG acquisition and heart-attack triage</h2>
   <p class="meta">5G Lab, Delhi Technological University · 2023 – 2024 · hardware, algorithm, clinical consultation</p>
   <div class="blk"><div class="lab">Why</div>
-    <p>Most homes keep a blood pressure monitor and a glucose meter. After an ECG caught my father's heart attack in time,
-      I wanted a low-cost device that could tell a family when chest pain needs emergency care, and distinguish STEMI,
-      NSTEMI and normal records at the point of care.</p></div>
+    <p>Most homes keep a blood pressure monitor and a glucose meter, but few have a way to tell when chest pain needs
+      emergency care. I wanted a low-cost device that could fill that gap and distinguish STEMI, NSTEMI and normal
+      records at the point of care.</p></div>
   <div class="blk"><div class="lab">What changed the design</div>
     <p>Reviewing the clinical literature, I found the diagnostic criteria for different infarctions were not always
       consistent, so I discussed the system with Dr Shailesh, a cardiologist at Escorts Hospital. He pointed out that even
